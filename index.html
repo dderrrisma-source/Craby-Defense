@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Crab vs Plankton - English Adventure</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-image: url('bg1.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Tambahkan overlay untuk membuat teks lebih terbaca */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(30, 60, 114, 0.7); /* Overlay biru transparan */
+            z-index: -1;
+        }
+
+        .game-container {
+            width: 100%;
+            max-width: 900px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(to right, #ff6b6b, #ff8e53);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            border-bottom: 5px solid #ff4757;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            text-shadow: 2px 2px 0 #ff4757;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Story Intro Styles */
+        .story-intro {
+            padding: 30px;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: none;
+        }
+
+        .story-intro h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #ffeaa7;
+        }
+
+        .story-scene {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            margin: 30px 0;
+            height: 200px;
+        }
+
+        .restaurant {
+            text-align: center;
+            width: 45%;
+        }
+
+        .building {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            height: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .building img {
+            max-height: 100px;
+            max-width: 100%;
+        }
+
+        .customers {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .customer {
+            font-size: 1.5rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .continue-btn {
+            background: linear-gradient(to bottom, #00b894, #55efc4);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 5px 0 #00a085;
+            transition: all 0.3s ease;
+        }
+
+        .continue-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 0 #00a085;
+        }
+
+        /* Game Content Styles */
+        .game-content {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .character-container {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .character {
+            text-align: center;
+            width: 30%;
+            transition: all 0.5s ease;
+        }
+
+        .character-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: #ffeaa7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 10px;
+            border: 5px solid #fdcb6e;
+            overflow: hidden;
+            font-size: 3rem;
+            transition: all 0.3s ease;
+        }
+
+        .character-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .plankton-img {
+            background-color: #a29bfe;
+            border-color: #6c5ce7;
+        }
+
+        .character h3 {
+            color: #2d3436;
+            margin-bottom: 5px;
+        }
+
+        .character p {
+            color: #636e72;
+            font-size: 0.9rem;
+        }
+
+        .dialogue {
+            position: absolute;
+            top: -60px;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 15px;
+            border: 3px solid #fdcb6e;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: none;
+            max-width: 200px;
+            text-align: center;
+        }
+
+        .dialogue::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 10px 10px 0;
+            border-style: solid;
+            border-color: #fdcb6e transparent transparent;
+        }
+
+        /* Progress & Question Styles */
+        .progress-container {
+            width: 100%;
+            background-color: #dfe6e9;
+            border-radius: 10px;
+            margin: 15px 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 20px;
+            background: linear-gradient(to right, #00b894, #55efc4);
+            width: 0%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .plankton-progress {
+            position: absolute;
+            top: 0;
+            right: 0;
+            height: 100%;
+            background: linear-gradient(to left, #ff7675, #d63031);
+            width: 0%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            text-align: center;
+            margin-top: 5px;
+            font-weight: bold;
+            color: #2d3436;
+        }
+
+        .question-container {
+            background-color: #74b9ff;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(116, 185, 255, 0.5);
+        }
+
+        .question-text {
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 0 #0984e3;
+        }
+
+        .question-image {
+            width: 200px;
+            height: 150px;
+            margin: 0 auto 15px;
+            background-color: white;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 4rem;
+            border: 3px solid #0984e3;
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .option {
+            background: linear-gradient(to bottom, #a29bfe, #6c5ce7);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 0 #4834d4;
+        }
+
+        .option:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 0 #4834d4;
+            background: linear-gradient(to bottom, #8179f5, #5f4fdb);
+        }
+
+        .option:active {
+            transform: translateY(2px);
+            box-shadow: 0 3px 0 #4834d4;
+        }
+
+        .feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            display: none;
+        }
+
+        .correct {
+            background-color: #55efc4;
+            color: #00b894;
+            display: block;
+        }
+
+        .incorrect {
+            background-color: #ff7675;
+            color: #d63031;
+            display: block;
+        }
+
+        .score-container {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            margin-top: 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2d3436;
+        }
+
+        /* Ending Screens */
+        .ending-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .ending-content {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 600px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+
+        .ending-screen h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #ffeaa7;
+        }
+
+        .ending-screen p {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .ending-characters {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin: 30px 0;
+        }
+
+        .ending-character {
+            font-size: 5rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .ending-character img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .restart-btn {
+            background: linear-gradient(to bottom, #00b894, #55efc4);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 0 #00a085;
+        }
+
+        .restart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 0 #00a085;
+        }
+
+        .instructions {
+            background-color: #ffeaa7;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            width: 100%;
+            border-left: 5px solid #fdcb6e;
+        }
+
+        .instructions h3 {
+            color: #e17055;
+            margin-bottom: 10px;
+        }
+
+        .instructions ul {
+            list-style-type: none;
+            padding-left: 10px;
+        }
+
+        .instructions li {
+            margin-bottom: 8px;
+            color: #2d3436;
+        }
+
+        /* Style untuk tombol play audio */
+        .play-btn {
+            background: linear-gradient(to bottom, #74b9ff, #0984e3);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-left: 10px;
+            box-shadow: 0 3px 0 #0984e3;
+            transition: all 0.3s ease;
+        }
+
+        .play-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 0 #0984e3;
+        }
+
+        /* Style untuk listening indicator */
+        .listening-indicator {
+            animation: pulse 1.5s infinite;
+            color: #74b9ff;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        @media (max-width: 600px) {
+            .character-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .character {
+                width: 100%;
+                margin-bottom: 20px;
+            }
+            
+            .options-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .question-text {
+                font-size: 1.2rem;
+            }
+            
+            .story-scene {
+                flex-direction: column;
+                height: auto;
+                gap: 30px;
+            }
+            
+            .restaurant {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <!-- Story Intro -->
+        <div class="story-intro" id="storyIntro">
+            <h2>Craby Defense</h2>
+            <div class="story-scene">
+                <div class="restaurant">
+                    <div class="building">
+                        <img src="krusty krab.png" alt="Krusty Krab" onerror="this.style.display='none'; this.parentNode.innerHTML='🏬'">
+                    </div>
+                    <strong>Krusty Krab</strong>
+                    <div class="customers">
+                        <div class="customer">🦀</div>
+                        <div class="customer">🐙</div>
+                        <div class="customer">🐠</div>
+                        <div class="customer">🐡</div>
+                    </div>
+                    <p>Crowded with buyers</p>
+                </div>
+                <div class="restaurant">
+                    <div class="building">
+                        <img src="chum bucket.png" alt="Chum Bucket" onerror="this.style.display='none'; this.parentNode.innerHTML='🏚️'">
+                    </div>
+                    <strong>Chum Bucket</strong>
+                    <div class="customers">
+                        <div class="customer">🕷️</div>
+                    </div>
+                    <p>Uncrowded buyers . . .</p>
+                </div>
+            </div>
+            <p>The envious Plankton intends to steal the secret Krabby Patty formula!<br>
+                Help Mr. Krabs answer the English question to stop Plankton!</p>
+            <button class="continue-btn" id="startGameBtn">Start Game</button>
+        </div>
+
+        <!-- Game Header -->
+        <div class="header">
+            <h1>Mr. Crab vs Plankton</h1>
+            <p>Protect the Krabby Patty Secret Formula!</p>
+        </div>
+        
+        <!-- Game Content -->
+        <div class="game-content" id="gameContent">
+            <div class="character-container">
+                <div class="character">
+                    <div class="character-img">
+                        <img src="mrcrab.png" alt="Mr. Crab" onerror="this.style.display='none'; this.parentNode.innerHTML='🦀'">
+                    </div>
+                    <h3>Mr. Crab</h3>
+                    <p>Owner Krusty Krab</p>
+                    <div class="dialogue" id="crabDialogue">Come on, answer the question correctly!</div>
+                </div>
+                <div class="character">
+                    <div class="character-img">
+                        <img src="spongebob.png" alt="SpongeBob" onerror="this.style.display='none'; this.parentNode.innerHTML='🧽'">
+                    </div>
+                    <h3>SpongeBob</h3>
+                    <p>Question guide</p>
+                </div>
+                <div class="character">
+                    <div class="character-img plankton-img">
+                        <img src="plankton.png" alt="Plankton" onerror="this.style.display='none'; this.parentNode.innerHTML='🦠'">
+                    </div>
+                    <h3>Plankton</h3>
+                    <p>Recipe thief</p>
+                    <div class="dialogue" id="planktonDialogue">Hehehe... I will steal it!</div>
+                </div>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+                <div class="plankton-progress" id="planktonProgress"></div>
+                <div class="progress-text" id="progressText">Mr. Crab: 0% | Plankton: 0%</div>
+            </div>
+            
+            <div class="question-container">
+                <div class="question-text" id="questionText">Get ready! Plankton is approaching the secret formula!</div>
+                <div class="question-image" id="questionImage">🔒</div>
+            </div>
+            
+            <div class="options-container" id="optionsContainer">
+                <!-- Opsi jawaban akan diisi oleh JavaScript -->
+            </div>
+            
+            <div class="feedback" id="feedback"></div>
+            
+            <div class="score-container">
+                <div>Correct Answers: <span id="correctAnswers">0</span>/10</div>
+                <div> The Formula is Safe</div>: <span id="recipeSecurity">100</span>%</div>
+            </div>
+            
+            <div class="instructions">
+                <h3>Your Mission:</h3>
+                <ul>
+                    <li>Answer 10 English questions correctly</li>
+                    <li>Every wrong answer will bring Plankton closer to the formula.</li>
+                    <li>Keep the formula security above 0% to catch Plankton.!</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Good Ending -->
+        <div class="ending-screen" id="goodEnding">
+            <div class="ending-content">
+                <h2>YOU WIN🎉</h2>
+                <div class="ending-characters">
+                    <div class="ending-character">
+                        <img src="https://i.ibb.co/0Q8pB8r/mr-crab.png" alt="Mr. Crab" onerror="this.style.display='none'; this.parentNode.innerHTML='🦀'">
+                    </div>
+                    <div class="ending-character">🔒</div>
+                    <div class="ending-character">🚔</div>
+                </div>
+                <p>CONGRATS!! YOU WIN<br>
+                With <span id="finalCorrect">0</span> Correct answer, You are keeping the Krabby Patty secret formula safe<br>
+                Plankton was caught and the Krusty Krab remains the best restaurant in Bikini Bottom!</p>
+                <button class="restart-btn" id="restartGoodBtn">Play Again</button>
+            </div>
+        </div>
+        
+        <!-- Bad Ending -->
+        <div class="ending-screen" id="badEnding">
+            <div class="ending-content">
+                <h2>YOU LOSE😔</h2>
+                <div class="ending-characters">
+                    <div class="ending-character">
+                        <img src="https://i.ibb.co/0Q8pB8r/mr-crab.png" alt="Mr. Crab" onerror="this.style.display='none'; this.parentNode.innerHTML='🦀'">
+                    </div>
+                    <div class="ending-character">📜</div>
+                    <div class="ending-character">
+                        <img src="https://i.ibb.co/5Q8pB8t/plankton.png" alt="Plankton" onerror="this.style.display='none'; this.parentNode.innerHTML='🦠'">
+                    </div>
+                </div>
+                <p>What a shame! Plankton successfully stole the secret formula!<br>
+                Only <span id="finalWrong">0</span>The correct answer is not enough to stop him.<br>
+                Now the Chum Bucket will sell fake Krabby Patties!<br>
+                <strong>Try again and protect the formula!</strong></p>
+                <button class="restart-btn" id="restartBadBtn">Try again</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Elements untuk Listening -->
+    <!-- GANTI AUDIO INI dengan file audio milikmu jika mau -->
+    <audio id="correctSound" src="correct.mp3"></audio>
+    <audio id="wrongSound" src="wrong.mp3"></audio>
+    <audio id="backgroundMusic" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-game-show-suspense-waiting-667.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Data pertanyaan dengan SOAL LISTENING
+        const questions = [
+            // ========== SOAL LISTENING ==========
+            {
+                category: "Listening - Animals",
+                question: "What animal makes this sound?",
+                type: "listening",
+                // GANTI AUDIO INI dengan file audio anjing milikmu
+                audio: "dog.mp3",
+                options: ["Dog", "Cat", "Bird", "Cow"],
+                correct: 0
+            },
+            {
+                category: "Listening - Animals", 
+                question: "Listen carefully! Which animal is this?",
+                type: "listening",
+                // GANTI AUDIO INI dengan file audio kucing milikmu
+                audio: "meow.mp3",
+                options: ["Dog", "Cat", "Lion", "Duck"],
+                correct: 1
+            },
+            {
+                category: "Listening - Numbers",
+                question: "How many numbers do you hear?",
+                type: "listening",
+                // GANTI AUDIO INI dengan file audio hitungan milikmu
+                audio: "four.mp3",
+                options: ["Three", "Four", "Five", "Six"],
+                correct: 1
+            },
+            {
+                category: "Listening - Objects",
+                question: "What object do you hear?",
+                type: "listening",
+                // GANTI AUDIO INI dengan file audio mobil milikmu
+                audio: "car.mp3",
+                options: ["Car", "Clock", "Bell", "Phone"],
+                correct: 0
+            },
+            {
+                category: "Listening - Transport",
+                question: "What vehicle is this?",
+                type: "listening", 
+                // GANTI AUDIO INI dengan file audio kereta milikmu
+                audio: "train.mp3",
+                options: ["Train", "Car", "Airplane", "Bicycle"],
+                correct: 0
+            },
+            {
+                category: "Listening - Nature",
+                question: "What natural sound is this?",
+                type: "listening",
+                // GANTI AUDIO INI dengan file audio hujan milikmu
+                audio: "rain.mp3",
+                options: ["Rain", "Wind", "Thunder", "Fire"],
+                correct: 0
+            },
+            
+            // ========== SOAL VISUAL ==========
+            {
+                category: "Yes or No",
+                question: "Is this a cat?",
+                image: "🐱",
+                options: ["Yes", "No"],
+                correct: 0
+            },
+            {
+                category: "Colors",
+                question: "What color is this?",
+                image: "🔴",
+                options: ["Red", "Blue", "Green", "Yellow"],
+                correct: 0
+            },
+            {
+                category: "Animals", 
+                question: "This is a ...?",
+                image: "🐶",
+                options: ["Dog", "Cat", "Bird", "Fish"],
+                correct: 0
+            },
+            {
+                category: "Numbers",
+                question: "How many crabs do you see?",
+                image: "🦀🦀🦀",
+                options: ["One", "Two", "Three", "Four"],
+                correct: 2
+            }
+        ];
+
+        // Variabel game
+        let currentQuestion = 0;
+        let correctAnswers = 0;
+        let recipeSecurity = 100;
+        let gameActive = false;
+
+        // Elemen DOM
+        const storyIntro = document.getElementById('storyIntro');
+        const gameContent = document.getElementById('gameContent');
+        const questionText = document.getElementById('questionText');
+        const questionImage = document.getElementById('questionImage');
+        const optionsContainer = document.getElementById('optionsContainer');
+        const feedback = document.getElementById('feedback');
+        const correctAnswersDisplay = document.getElementById('correctAnswers');
+        const recipeSecurityDisplay = document.getElementById('recipeSecurity');
+        const progressBar = document.getElementById('progressBar');
+        const planktonProgress = document.getElementById('planktonProgress');
+        const progressText = document.getElementById('progressText');
+        const goodEnding = document.getElementById('goodEnding');
+        const badEnding = document.getElementById('badEnding');
+        const finalCorrect = document.getElementById('finalCorrect');
+        const finalWrong = document.getElementById('finalWrong');
+        const crabDialogue = document.getElementById('crabDialogue');
+        const planktonDialogue = document.getElementById('planktonDialogue');
+
+        // Setup fallback untuk gambar
+        function setupImageFallbacks() {
+            const images = document.querySelectorAll('img');
+            images.forEach(img => {
+                img.onerror = function() {
+                    const alt = this.alt.toLowerCase();
+                    const parent = this.parentElement;
+                    
+                    if (alt.includes('crab')) {
+                        parent.innerHTML = '🦀';
+                        parent.style.fontSize = '4rem';
+                        parent.style.display = 'flex';
+                        parent.style.justifyContent = 'center';
+                        parent.style.alignItems = 'center';
+                    }
+                    else if (alt.includes('plankton')) {
+                        parent.innerHTML = '🦠';
+                        parent.style.fontSize = '4rem';
+                        parent.style.display = 'flex';
+                        parent.style.justifyContent = 'center';
+                        parent.style.alignItems = 'center';
+                    }
+                    else if (alt.includes('sponge')) {
+                        parent.innerHTML = '🧽';
+                        parent.style.fontSize = '4rem';
+                        parent.style.display = 'flex';
+                        parent.style.justifyContent = 'center';
+                        parent.style.alignItems = 'center';
+                    }
+                    else if (alt.includes('krusty')) {
+                        parent.innerHTML = '🏬';
+                        parent.style.fontSize = '4rem';
+                        parent.style.display = 'flex';
+                        parent.style.justifyContent = 'center';
+                        parent.style.alignItems = 'center';
+                    }
+                    else if (alt.includes('chum')) {
+                        parent.innerHTML = '🏚️';
+                        parent.style.fontSize = '4rem';
+                        parent.style.display = 'flex';
+                        parent.style.justifyContent = 'center';
+                        parent.style.alignItems = 'center';
+                    }
+                };
+            });
+        }
+
+        // Fungsi untuk memutar audio
+        function playAudio(audioUrl) {
+    const audio = new Audio(audioUrl);
+    
+    audio.play().catch(e => console.log("Audio play failed:", e));
+    
+    // Pastikan audio berhenti setelah 5 detik
+    setTimeout(() => {
+        audio.pause();
+        audio.currentTime = 0;
+    }, 5000);
+}
+
+        // Tampilkan story intro pertama kali
+        window.onload = function() {
+            storyIntro.style.display = 'block';
+            gameContent.style.display = 'none';
+            setupImageFallbacks();
+        };
+
+        // Fungsi untuk memulai game
+        function startGame() {
+            storyIntro.style.display = 'none';
+            gameContent.style.display = 'flex';
+            
+            currentQuestion = 0;
+            correctAnswers = 0;
+            recipeSecurity = 100;
+            gameActive = true;
+            updateDisplays();
+            showQuestion();
+            
+            // Tampilkan dialogue karakter
+            showDialogue(crabDialogue, "Protect the Krabby Patty Secret Formula!");
+            setTimeout(() => {
+                showDialogue(planktonDialogue, "Hehehe... I will steal it");
+            }, 2000);
+        }
+
+        // Fungsi untuk menampilkan dialogue
+        function showDialogue(dialogueElement, text) {
+            dialogueElement.textContent = text;
+            dialogueElement.style.display = 'block';
+            setTimeout(() => {
+                dialogueElement.style.display = 'none';
+            }, 3000);
+        }
+
+        // Fungsi untuk menampilkan pertanyaan
+        function showQuestion() {
+            if (currentQuestion >= questions.length) {
+                endGame();
+                return;
+            }
+
+            const q = questions[currentQuestion];
+            questionText.textContent = q.question;
+            
+            // Handle pertanyaan listening vs visual
+            if (q.type === "listening") {
+                questionImage.innerHTML = '<span class="listening-indicator">🔊</span> <button class="play-btn" onclick="playAudio(\'' + q.audio + '\')">Play Sound</button>';
+                questionImage.style.fontSize = "1.5rem";
+                questionImage.style.flexDirection = "column";
+                questionImage.style.gap = "10px";
+                
+                // Auto-play audio untuk listening questions
+                setTimeout(() => playAudio(q.audio), 500);
+            } else {
+                questionImage.textContent = q.image;
+                questionImage.style.fontSize = "4rem";
+                questionImage.style.flexDirection = "row";
+            }
+            
+            // Update progress
+            const playerProgress = (correctAnswers / questions.length) * 100;
+            const planktonAdvance = 100 - recipeSecurity;
+            progressBar.style.width = `${playerProgress}%`;
+            planktonProgress.style.width = `${planktonAdvance}%`;
+            progressText.textContent = `Mr. Crab: ${playerProgress.toFixed(0)}% | Plankton: ${planktonAdvance.toFixed(0)}%`;
+            
+            // Kosongkan opsi sebelumnya
+            optionsContainer.innerHTML = '';
+            
+            // Tambahkan opsi jawaban
+            q.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = 'option';
+                button.textContent = option;
+                button.addEventListener('click', () => checkAnswer(index));
+                optionsContainer.appendChild(button);
+            });
+            
+            // Sembunyikan feedback
+            feedback.style.display = 'none';
+        }
+
+        // Fungsi untuk memeriksa jawaban
+        function checkAnswer(selectedIndex) {
+            if (!gameActive) return;
+            
+            const q = questions[currentQuestion];
+            const isCorrect = selectedIndex === q.correct;
+            
+            // Play sound effect
+            try {
+                if (isCorrect) {
+                    document.getElementById('correctSound').play();
+                } else {
+                    document.getElementById('wrongSound').play();
+                }
+            } catch (e) {
+                console.log("Sound error:", e);
+            }
+            
+            if (isCorrect) {
+                correctAnswers++;
+                feedback.textContent = "Correct! 🎉 The defenses are strengthening!";
+                feedback.className = "feedback correct";
+                
+                // Animasi untuk Mr. Crab
+                const crabImg = document.querySelector('.character:first-child .character-img');
+                crabImg.style.transform = 'scale(1.3)';
+                crabImg.style.backgroundColor = '#55efc4';
+                setTimeout(() => {
+                    crabImg.style.transform = 'scale(1)';
+                    crabImg.style.backgroundColor = '#ffeaa7';
+                }, 500);
+                
+                showDialogue(crabDialogue, "Great! Keep it up!");
+            } else {
+                recipeSecurity -= 10;
+                feedback.textContent = "Wrong! 😰 Plankton is getting closer!";
+                feedback.className = "feedback incorrect";
+                
+                // Animasi untuk Plankton
+                const planktonImg = document.querySelector('.plankton-img');
+                planktonImg.style.transform = 'scale(1.3)';
+                planktonImg.style.backgroundColor = '#ff7675';
+                setTimeout(() => {
+                    planktonImg.style.transform = 'scale(1)';
+                    planktonImg.style.backgroundColor = '#a29bfe';
+                }, 500);
+                
+                showDialogue(planktonDialogue, "Closer... Closer...!");
+                
+                // Cek jika resep sudah tidak aman
+                if (recipeSecurity <= 0) {
+                    endGame();
+                    return;
+                }
+            }
+            
+            feedback.style.display = 'block';
+            updateDisplays();
+            
+            // Tunggu sebentar sebelum lanjut ke pertanyaan berikutnya
+            setTimeout(() => {
+                currentQuestion++;
+                if (currentQuestion < questions.length && recipeSecurity > 0) {
+                    showQuestion();
+                } else {
+                    endGame();
+                }
+            }, 2000);
+        }
+
+        // Fungsi untuk mengupdate tampilan
+        function updateDisplays() {
+            correctAnswersDisplay.textContent = correctAnswers;
+            recipeSecurityDisplay.textContent = recipeSecurity;
+        }
+
+        // Fungsi untuk mengakhiri game
+        function endGame() {
+            gameActive = false;
+            
+            if (recipeSecurity > 0 && correctAnswers >= 6) {
+                // Good ending
+                finalCorrect.textContent = correctAnswers;
+                goodEnding.style.display = 'flex';
+            } else {
+                // Bad ending
+                finalWrong.textContent = correctAnswers;
+                badEnding.style.display = 'flex';
+            }
+        }
+
+        // Event listeners
+        document.getElementById('startGameBtn').addEventListener('click', startGame);
+        document.getElementById('restartGoodBtn').addEventListener('click', startGame);
+        document.getElementById('restartBadBtn').addEventListener('click', startGame);
+    </script>
+</body>
+</html>
